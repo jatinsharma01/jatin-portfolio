@@ -149,7 +149,7 @@ export default function HomeSections() {
           </div>
         </div>
         <div className="work-grid">
-          {["truthly", "motorbike-expeditions", "astrology", "prodexo"]
+          {["truthly", "motorbike-expeditions", "prodexo", "astrology"]
             .map((slug) => projects.find((p) => p.slug === slug)!)
             .map((p, i) => (
               <ProjectCard key={p.slug} project={p} index={i} />
@@ -165,7 +165,7 @@ export default function HomeSections() {
             <em>a business perspective.</em>
           </h2>
           <p>
-            I’m a full-stack and mobile developer based in Punjab, India. Over
+            I’m a full-stack and mobile developer based in Chandigarh, India. Over
             the past three years I’ve built software for e-commerce, travel and
             AI-powered payroll. My MBA studies in business analytics shape how I
             approach performance, usability and growth.

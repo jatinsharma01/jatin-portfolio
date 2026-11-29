@@ -48,37 +48,13 @@ export function Header() {
 }
 
 export function Footer() {
-  const panel = useRef<HTMLDialogElement>(null);
-  function apply(choice:string){
-    document.documentElement.dataset.motion=choice;
-    window.dispatchEvent(new Event("portfolio-motion"));
-  }
-  useEffect(()=>{
-    let saved: string|null = null;
-    try {saved=localStorage.getItem("jatin-motion");} catch {}
-    if(saved==="full" || saved==="reduced" || saved==="system") apply(saved);
-    else panel.current?.show();
-  },[]);
-  function save(choice:string){
-    apply(choice);
-    try {localStorage.setItem("jatin-motion",choice);} catch {}
-    panel.current?.close();
-  }
   return <>
     <footer className="site-foot">
       <Link href="/contact" className="foot-invite">Have something<br/><em>in mind?</em> ↗</Link>
       <p>Tell me about your project and what you need help with.</p>
       <a className="foot-mail" href={'mailto:'+email}>{email}</a>
       <Link className="signature" href="/" aria-label="Jatin Sharma home">JATIN</Link>
-      <div className="foot-links"><span>© 2026 Jatin Sharma</span><nav className="foot-social" aria-label="Social profiles"><SocialLinks withGithub/></nav><button onClick={()=>panel.current?.show()}>Display preferences</button></div>
+      <div className="foot-links"><span>© 2026 Jatin Sharma</span><nav className="foot-social" aria-label="Social profiles"><SocialLinks withGithub/></nav></div>
     </footer>
-    <dialog className="preferences" ref={panel} aria-labelledby="motion-heading">
-      <button onClick={()=>save("system")} className="pref-close" aria-label="Use device settings and close">×</button>
-      <h2 id="motion-heading">Your <em>experience.</em></h2>
-      <p>This portfolio uses scroll animations and interactive 3D. Choose how much motion you’d like to see. Your preference is saved on this device.</p>
-      <div><button onClick={()=>save("reduced")}>Reduce motion</button><button className="button-blue" onClick={()=>save("full")}>Full experience</button></div>
-      <button onClick={()=>save("system")}>Use device settings</button>
-      <small>You can change this in the footer.</small>
-    </dialog>
   </>;
 }

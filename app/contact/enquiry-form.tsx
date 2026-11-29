@@ -2,26 +2,47 @@
 
 import { useState, type FormEvent } from "react";
 
+const inbox = "jatinabvgiet20@gmail.com";
+
+function emailDraft(values: FormData) {
+  const name = [values.get("firstName"), values.get("lastName")].join(" ");
+  const subject = `${values.get("service")} enquiry from ${name}`;
+  const body = [
+    "Hi Jatin,",
+    String(values.get("message")),
+    [name, values.get("company"), values.get("email")].filter(Boolean).join("\n"),
+  ].join("\n\n");
+  return `mailto:${inbox}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 export default function EnquiryForm() {
-  const [draft, setDraft] = useState("");
-  function compose(event: FormEvent<HTMLFormElement>) {
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const [fallback, setFallback] = useState("");
+  async function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const values = new FormData(event.currentTarget);
-    const name = [values.get("firstName"), values.get("lastName")].join(" ");
-    const subject = `${values.get("service")} enquiry from ${name}`;
-    const body = [
-      `Hi Jatin,`,
-      String(values.get("message")),
-      [name, values.get("company"), values.get("email")]
-        .filter(Boolean)
-        .join("\n"),
-    ].join("\n\n");
-    const mailto = `mailto:jatinabvgiet20@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setDraft(mailto);
-    window.location.href = mailto;
+    const form = event.currentTarget;
+    const values = new FormData(form);
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(values)),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      setStatus("sent");
+    } catch {
+      setFallback(emailDraft(values));
+      setStatus("failed");
+    }
   }
   return (
-    <form className="ip-form" onSubmit={compose} onChange={() => setDraft("")}>
+    <form className="ip-form" onSubmit={send} onChange={() => status !== "sending" && setStatus("idle")}>
+      <label className="ip-form-trap" aria-hidden="true">
+        Website
+        <input name="website" tabIndex={-1} autoComplete="off" />
+      </label>
       <p className="ip-form-note">Fields marked * are required.</p>
       <div className="ip-form-row">
         {[
@@ -60,20 +81,20 @@ export default function EnquiryForm() {
       <label>
         Your message *<textarea name="message" rows={6} required />
       </label>
-      <p className="ip-form-note">
-        Continue in your email app to send your enquiry to Jatin.
-      </p>
-      <button className="button button-blue" type="submit">
-        Create email draft
+      <button className="button button-blue" type="submit" disabled={status === "sending"}>
+        {status === "sending" ? "Sending…" : "Send enquiry"}
       </button>
-      {draft && (
-        <p role="status" className="ip-form-note">
-          Send the draft in your mail app.{" "}
-          <a className="ip-inline-link" href={draft}>
-            Open draft again
-          </a>
-        </p>
-      )}
+      <p role="status" aria-live="polite" className="ip-form-note">
+        {status === "sent" && "Thanks! Your enquiry has been sent. Jatin will get back to you soon."}
+        {status === "failed" && (
+          <>
+            Sorry, your enquiry couldn’t be sent right now.{" "}
+            <a className="ip-inline-link" href={fallback}>
+              Email it to Jatin instead
+            </a>
+          </>
+        )}
+      </p>
     </form>
   );
 }

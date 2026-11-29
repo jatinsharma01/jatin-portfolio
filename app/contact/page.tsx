@@ -38,7 +38,7 @@ export default function ContactPage() {
           </div>
           <div>
             <h2 className="ip-kicker">Location</h2>
-            <p>Based in Punjab, India. Working worldwide.</p>
+            <p>Based in Chandigarh, India. Working worldwide.</p>
           </div>
           <div>
             <h2 className="ip-kicker">Elsewhere</h2>

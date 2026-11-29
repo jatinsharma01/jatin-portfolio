@@ -46,14 +46,6 @@ a:hover .roll-char,button:hover .roll-char{transform:translateY(-100%)}
 .signature{align-self:center;font:italic 400 clamp(150px,20.83vw,360px)/.95 var(--serif);letter-spacing:-.04em;padding:5vw 0}
 .foot-links{width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-top:1px solid var(--fine-line);padding-top:20px;font-size:13px;color:var(--muted)}
 .foot-links nav{display:flex;gap:12px}.foot-social a{display:grid;place-items:center;width:42px;height:42px;color:var(--white);border:1px solid #ffffff30;transition:transform .25s,border-color .25s}.foot-social a:hover{transform:translateY(-3px);border-color:#fff8}.foot-social svg{width:18px}.foot-social b{font:700 20px Arial,sans-serif}.foot-links button{justify-self:end;background:none;border:0;padding:5px}
-.preferences{position:fixed;z-index:80;inset:auto var(--margin) var(--margin) auto;margin:0;width:min(560px,calc(100% - 2 * var(--margin)));background:#000;color:var(--white);border:1px solid #ffffff38;padding:24px}
-.preferences h2{font-size:clamp(26px,2.3vw,40px);line-height:1.1;letter-spacing:-.05em}
-.preferences p{font-size:14px;line-height:1.6;color:var(--muted);margin:22px 0}
-.preferences button{border:1px solid #ffffff3d;background-color:transparent;min-height:40px}
-.preferences>div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-.preferences>button:not(.pref-close){width:100%}
-.preferences .pref-close{position:absolute;right:24px;top:24px;width:40px}
-.preferences small{display:block;color:var(--muted);border-top:1px solid var(--fine-line);margin-top:20px;padding-top:14px}
 @media(max-width:800px){
  :root{--margin:20px;--content-inset:24px}
  .mast{height:56px;inset:12px var(--margin) auto;padding:0 14px;border:1px solid #ffffff2c;background:#060a0eb8;backdrop-filter:blur(12px);display:flex;justify-content:space-between}
@@ -63,7 +55,7 @@ a:hover .roll-char,button:hover .roll-char{transform:translateY(-100%)}
  .mast[data-open=true] nav{display:flex;flex-direction:column;animation:menu-in .32s ease-out}.mast nav>a{font-size:22px;padding:12px}
  .menu-social{display:flex;padding:12px;gap:12px}.menu-social a{width:40px;height:40px}
  .foot-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}.signature{font-size:30vw}
- .preferences{inset:auto 12px 12px;width:calc(100% - 24px);padding:18px}.preferences p{margin:14px 0}.preferences .pref-close{top:12px;right:12px}
+
 }
 @keyframes menu-in{from{opacity:0;transform:translateY(-10px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

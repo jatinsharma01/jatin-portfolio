@@ -15,7 +15,7 @@ export default function AboutPage() {
           <h1 id="profile-name">Jatin <em>Sharma</em></h1>
           <p className="about-lead">
             I’ve spent 3+ years building websites, web apps and mobile apps from
-            my home base in Punjab, India.
+            my home base in Chandigarh, India.
           </p>
           <p className="about-bio">
             I’ve shipped business websites, e-commerce stores, admin dashboards,

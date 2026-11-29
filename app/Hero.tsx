@@ -5,6 +5,11 @@ import { useEffect, useRef } from "react";
 import { projects } from "./portfolio-data";
 import "./hero.css";
 
+// One entry per product: "Truthly" and "Truthly App" would otherwise both show as "Truthly".
+const railProjects = projects
+  .map((p) => ({ slug: p.slug, label: p.name.replace(/ App$/, "") }))
+  .filter((p, i, all) => all.findIndex((q) => q.label === p.label) === i);
+
 const chapters = [
   {
     start: "From idea",
@@ -354,12 +359,12 @@ export default function Hero() {
             <h1 id="jatin-introduction">
               <span>I’m Jatin,</span>
               <span>
-                a <em>developer.</em>
+                I build <em>products.</em>
               </span>
             </h1>
             <p>
-              Full-stack &amp; mobile developer based in Punjab, India. I build
-              web and mobile apps for clients worldwide.
+              Full-stack, mobile &amp; AI developer based in Chandigarh, India. I
+              build web apps, mobile apps and AI tools for clients worldwide.
             </p>
             <Link className="jh-cta" href="/contact">
               <span>Start a project</span>
@@ -369,13 +374,13 @@ export default function Hero() {
         <div className="jh-clients" aria-label="Selected projects">
           {[0, 1].map((copy) => (
             <ul key={copy} aria-hidden={copy ? true : undefined}>
-              {projects.map((p) => (
+              {railProjects.map((p) => (
                 <li key={p.slug}>
                   <Link
                     tabIndex={copy ? -1 : undefined}
                     href={`/work/${p.slug}`}
                   >
-                    {p.name.replace(/ App$/, "")}
+                    {p.label}
                   </Link>
                 </li>
               ))}

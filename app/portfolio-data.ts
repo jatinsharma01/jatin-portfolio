@@ -268,7 +268,7 @@ export const experience = [
     period: "Feb 2026 – Present",
     description:
       "Delivering end-to-end web and mobile applications for international clients using React.js, Next.js, and React Native.",
-    location: "Remote / Punjab, India",
+    location: "Remote / Chandigarh, India",
     achievements: [
       "Built cross-platform mobile apps with React Native including push notifications, deep linking, and offline-first architecture.",
       "Architected and shipped production-grade dashboards, landing pages, and SaaS MVPs with modern UI/UX patterns.",
@@ -291,7 +291,7 @@ export const experience = [
     period: "July 2025 – October 2026",
     description:
       "Developed scalable, SEO-optimized applications using Next.js and React.js, including complex admin dashboards and dynamic CMS modules.",
-    location: "Mohali, Punjab",
+    location: "Mohali, Chandigarh Tricity",
     achievements: [
       "Implemented robust authentication flows (OAuth 2.0, JWT), subscription management with Stripe, and third-party integrations (SendGrid, Twilio).",
       "Built a desktop monitoring application using Rust + Tauri to silently track mouse, keyboard, active apps, browser tabs, screenshots, and USB activity — integrated with a React analytics dashboard.",
@@ -315,7 +315,7 @@ export const experience = [
     period: "April 2023 – July 2025",
     description:
       "Built and maintained 15+ responsive web applications and admin dashboards using React.js, Redux Toolkit, and Tailwind CSS.",
-    location: "Zirakpur, Punjab",
+    location: "Zirakpur, Chandigarh Tricity",
     achievements: [
       "Integrated REST APIs with features like JWT-based authentication, eCommerce checkout flows, real-time WebSocket data handling, and inventory management.",
       "Developed reusable component libraries and design systems that reduced development time by 30% across projects.",
