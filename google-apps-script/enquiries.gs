@@ -4,9 +4,9 @@
  * Setup (once):
  * 1. Open the sheet → Extensions → Apps Script, paste this file, and save.
  * 2. Project Settings → Script properties → add ENQUIRY_SECRET with the same
- *    value as ENQUIRY_SHEET_SECRET in the site's .env.local.
+ *    value as SHEET_SECRET in app/api/enquiry/route.ts.
  * 3. Deploy → New deployment → Web app. Execute as: Me. Who has access: Anyone.
- * 4. Copy the web app URL into ENQUIRY_SHEET_URL in the site's .env.local.
+ * 4. Copy the web app URL into SHEET_URL in app/api/enquiry/route.ts.
  *
  * The first deploy asks you to allow the script to edit this sheet and send email
  * as you. Each enquiry is also emailed to NOTIFY_EMAIL; replying goes to the visitor.

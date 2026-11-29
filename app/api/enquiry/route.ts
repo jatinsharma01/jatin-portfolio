@@ -1,3 +1,9 @@
+// Google Apps Script web app that saves enquiries to the sheet and emails Jatin.
+// SHEET_SECRET must match the ENQUIRY_SECRET script property in Apps Script.
+const SHEET_URL =
+  "https://script.google.com/macros/s/AKfycbx1rMPfnlBSXFabNFQPSoe29jMNusWRpfwmJB8RkWM2mn8dJHlfjikuKrSqoxRS9dLhhg/exec";
+const SHEET_SECRET = "7ef6960da28986052a2c1943372964e7f7d18fe338703657";
+
 const FIELDS = {
   firstName: 100,
   lastName: 100,
@@ -9,13 +15,6 @@ const FIELDS = {
 type Field = keyof typeof FIELDS;
 
 export async function POST(request: Request) {
-  const url = process.env.ENQUIRY_SHEET_URL;
-  const secret = process.env.ENQUIRY_SHEET_SECRET;
-  if (!url || !secret) {
-    console.error("Enquiry form: ENQUIRY_SHEET_URL or ENQUIRY_SHEET_SECRET is not set.");
-    return Response.json({ ok: false }, { status: 503 });
-  }
-
   let body: Record<string, unknown>;
   try {
     body = await request.json();
@@ -36,10 +35,10 @@ export async function POST(request: Request) {
   }
 
   try {
-    const res = await fetch(url, {
+    const res = await fetch(SHEET_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...entry, secret }),
+      body: JSON.stringify({ ...entry, secret: SHEET_SECRET }),
       redirect: "follow",
     });
     const result = await res.json().catch(() => null);
