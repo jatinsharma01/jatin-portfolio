@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Header, Footer } from "./site-chrome";
 import ScrollReveal from "./scroll-reveal";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -17,5 +18,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <div id="page-content">{children}</div>
     <Footer />
     <ScrollReveal />
+    <Analytics />
   </body></html>;
 }
