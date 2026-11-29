@@ -64,6 +64,55 @@ function SectionLink({ href, children }: { href: string; children: string }) {
   );
 }
 
+const techIcons: [string, string][] = [
+  ["react", "React"], ["nextjs", "Next.js"], ["typescript", "TypeScript"],
+  ["javascript", "JavaScript"], ["nodejs", "Node.js"], ["express", "Express"],
+  ["expo", "Expo"], ["android", "Android"], ["apple", "iOS"],
+  ["tailwindcss", "Tailwind CSS"], ["html5", "HTML5"], ["redux", "Redux"],
+  ["zustand", "Zustand"], ["framermotion", "Framer Motion"], ["materialui", "Material UI"],
+  ["bootstrap", "Bootstrap"], ["angular", "Angular"], ["vuejs", "Vue.js"],
+  ["graphql", "GraphQL"], ["axios", "Axios"], ["mongodb", "MongoDB"],
+  ["postgresql", "PostgreSQL"], ["firebase", "Firebase"], ["supabase", "Supabase"],
+  ["pinecone", "Pinecone"], ["python", "Python"], ["fastapi", "FastAPI"],
+  ["rust", "Rust"], ["tauri", "Tauri"], ["electron", "Electron"],
+  ["openai-icon", "OpenAI"], ["claude", "Claude"], ["gemini", "Gemini"],
+  ["deepseek", "DeepSeek"], ["langchain", "LangChain"], ["githubcopilot", "GitHub Copilot"],
+  ["cursor", "Cursor"], ["amazonwebservices", "AWS"], ["docker", "Docker"],
+  ["vercel", "Vercel"], ["netlify", "Netlify"], ["git", "Git"],
+  ["github", "GitHub"], ["postman", "Postman"], ["jest", "Jest"],
+  ["figma", "Figma"], ["googleplay", "Google Play"],
+];
+
+// Logos drawn in black/dark grey: shown in white on the dark background.
+const monoIcons = new Set(["apple", "cursor", "expo", "express", "figma", "framermotion", "github", "googleplay", "langchain", "nextjs", "openai-icon", "pinecone", "rust", "vercel"]);
+// Two-tone logos with dark wordmarks: dark parts are lightened, brand colours kept.
+const flipIcons = new Set(["amazonwebservices", "android", "claude", "firebase", "git", "mongodb", "netlify", "nodejs", "supabase", "tailwindcss", "vuejs"]);
+
+function TechSlider() {
+  return (
+    <section className="tech-slider" aria-label="Technologies I use">
+      <div className="tech-track">
+        {[0, 1].map((copy) => (
+          <ul key={copy} className="tech-row" aria-hidden={copy === 1 || undefined}>
+            {techIcons.map(([file, name]) => (
+              <li key={file}>
+                <Image
+                  src={`/tech/${file}.svg`}
+                  alt={copy === 0 ? name : ""}
+                  title={name}
+                  width={160}
+                  height={40}
+                  className={monoIcons.has(file) ? "tech-mono" : flipIcons.has(file) ? "tech-flip" : undefined}
+                />
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default function HomeSections() {
   const [discipline, setDiscipline] = useState(0);
   const [job, setJob] = useState(0);
@@ -71,6 +120,7 @@ export default function HomeSections() {
   const project = projects.find((p) => p.slug === active.project)!;
   return (
     <div className="home-sections">
+      <TechSlider />
       <section className="work-selection" aria-labelledby="selected">
         <div className="work-heading">
           <h2 id="selected">
