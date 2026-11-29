@@ -53,7 +53,7 @@ export function Footer() {
       <Link href="/contact" className="foot-invite">Have something<br/><em>in mind?</em> ↗</Link>
       <p>Tell me about your project and what you need help with.</p>
       <a className="foot-mail" href={'mailto:'+email}>{email}</a>
-      <Link className="signature" href="/" aria-label="Jatin Sharma home">JATIN</Link>
+      <Link className="signature" href="/contact"><span className="sr-only">Let’s build.</span><span aria-hidden="true">{Array.from("Let’s build.", (char, i) => <span className="sig-char" key={i} style={{"--i": i} as CSSProperties}>{char === " " ? "\u00a0" : char}</span>)}</span></Link>
       <div className="foot-links"><span>© 2026 Jatin Sharma</span><nav className="foot-social" aria-label="Social profiles"><SocialLinks withGithub/></nav></div>
     </footer>
   </>;

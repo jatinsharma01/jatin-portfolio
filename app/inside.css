@@ -485,8 +485,7 @@
   flex-wrap: wrap;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .ip-intro-row,
-  .ip-gallery {
+  .ip-intro-row {
     animation: ip-arrive 0.65s cubic-bezier(0.22, 0.7, 0.3, 1) both;
   }
   @keyframes ip-arrive {

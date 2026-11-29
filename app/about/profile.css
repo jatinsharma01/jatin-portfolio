@@ -1,9 +1,9 @@
 .about-profile {
-  width: min(960px, calc(100% - 2 * var(--ip-pad)));
+  width: min(1080px, calc(100% - 2 * var(--ip-pad)));
   margin-inline: auto;
   padding-block: clamp(50px, 7vw, 100px);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(180px, 276px);
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 400px);
   align-items: center;
   gap: clamp(32px, 6vw, 88px);
   border-bottom: 1px solid var(--ip-line);
@@ -22,5 +22,5 @@
 .about-photo { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 8px; }
 @media (max-width: 720px) {
   .about-profile { grid-template-columns: 1fr; gap: 24px; padding-block: 34px 44px; }
-  .about-photo { grid-row: 1; width: min(144px, 100%); }
+  .about-photo { grid-row: 1; width: min(240px, 100%); }
 }

@@ -35,7 +35,7 @@ export default function AboutPage() {
           </div>
         </div>
         <Image className="about-photo" src="/portfolio/jatin-studio.webp"
-          width={640} height={640} sizes="(max-width: 720px) 144px, 276px"
+          width={640} height={640} sizes="(max-width: 720px) 240px, 400px"
           alt="Portrait of Jatin Sharma" priority />
       </section>
       <Journey />
