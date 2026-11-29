@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import iconMap from "./tech-icons.json";
 import Link from "next/link";
@@ -31,22 +32,34 @@ function TechList({ tools }: { tools: string[] }) {
 }
 
 const process = [
-  [
-    "Define the brief",
-    "We walk through what your customers need to do and where they get stuck. Together we agree on the scope, priorities and milestones for the first release.",
-  ],
-  [
-    "Review a prototype",
-    "I map the main user journey and share a prototype. You can try the flow and flag missing steps before I build it.",
-  ],
-  [
-    "Build and refine",
-    "I share working features as they’re ready. We review them against the brief and decide which feedback belongs in this release.",
-  ],
-  [
-    "Launch and hand over",
-    "I test the key journeys with you, deploy the release and walk your team through running it. We leave with setup notes and a list of follow-up work.",
-  ],
+  {
+    title: "Define the brief",
+    description:
+      "We walk through what your customers need to do and where they get stuck. Together we agree on the scope, priorities and milestones for the first release.",
+    outcome: "Agreed scope, priorities and milestones",
+    icon: <><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3" /></>,
+  },
+  {
+    title: "Review a prototype",
+    description:
+      "I map the main user journey and share a prototype. You can try the flow and flag missing steps before I build it.",
+    outcome: "A clickable prototype of the main journey",
+    icon: <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18M9 9v11" /></>,
+  },
+  {
+    title: "Build and refine",
+    description:
+      "I share working features as they’re ready. We review them against the brief and decide which feedback belongs in this release.",
+    outcome: "Working features to review as they land",
+    icon: <path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" />,
+  },
+  {
+    title: "Launch and hand over",
+    description:
+      "I test the key journeys with you, deploy the release and walk your team through running it. We leave with setup notes and a list of follow-up work.",
+    outcome: "A live release, setup notes and next steps",
+    icon: <><path d="M21 3 3 10.5l7 2.5 2.5 7L21 3Z" /><path d="m10 13 4.5-4.5" /></>,
+  },
 ];
 
 const services = [
@@ -110,14 +123,35 @@ export default function ApproachPage() {
         </Link>
       </Introduction>
       <section className="ip-inset approach-process">
-        <h2>
-          How I work <em>with clients.</em>
-        </h2>
-        <ol>
-          {process.map(([title, description]) => (
-            <li key={title}>
-              <h3>{title}</h3>
-              <p>{description}</p>
+        <header className="process-head">
+          <p className="ip-kicker">How it works</p>
+          <h2>
+            How I work <em>with clients.</em>
+          </h2>
+          <p className="process-lede">
+            Four clear steps from the first conversation to launch. You see
+            real progress at every stage and decide what goes into each release.
+          </p>
+        </header>
+        <ol className="process-steps">
+          {process.map((step, i) => (
+            <li
+              key={step.title}
+              className="approach-step"
+              style={{ "--progress": `${((i + 1) / process.length) * 100}%` } as CSSProperties}
+            >
+              <div className="step-top">
+                <span className="step-num">{String(i + 1).padStart(2, "0")}</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  {step.icon}
+                </svg>
+              </div>
+              <h3>{step.title}</h3>
+              <p>{step.description}</p>
+              <p className="step-outcome">
+                <span>You get</span>
+                {step.outcome}
+              </p>
             </li>
           ))}
         </ol>
@@ -165,24 +199,47 @@ export default function ApproachPage() {
           );
         })}
       </div>
-      {[
-        { title: "Tools of", emphasis: "the trade.", groups: stack },
-        { title: "Technical", emphasis: "skills.", groups: skills },
-      ].map(({ title, emphasis, groups }) => (
-        <section key={title} className="ip-inset approach-catalog">
-          <h2>
-            {title} <em>{emphasis}</em>
-          </h2>
-          <div className="approach-groups">
-            {groups.map(({ category, tools }) => (
-              <div key={category} className="approach-group">
-                <h3>{category}</h3>
+      <section className="ip-inset approach-catalog">
+        <h2>
+          Tools of <em>the trade.</em>
+        </h2>
+        <dl className="tool-sheet">
+          {stack.map(({ category, tools }) => (
+            <div key={category} className="approach-group tool-row">
+              <dt>
+                {category}
+                <span>{tools.length}</span>
+              </dt>
+              <dd>
                 <TechList tools={tools} />
-              </div>
-            ))}
-          </div>
-        </section>
-      ))}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <section className="ip-inset approach-catalog">
+        <h2>
+          Technical <em>skills.</em>
+        </h2>
+        <div className="skill-columns">
+          {skills.map(({ category, tools }, i) => (
+            <div key={category} className="approach-group skill-group">
+              <span className="skill-index">{String(i + 1).padStart(2, "0")}</span>
+              <h3>{category}</h3>
+              <ul className="skill-list">
+                {tools.map((tool) => (
+                  <li key={tool}>
+                    {icons[tool] && (
+                      <Image src={`/tech/${icons[tool]}.svg`} width={18} height={18} alt="" />
+                    )}
+                    {tool}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
     </main>
   );
 }

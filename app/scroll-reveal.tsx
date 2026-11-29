@@ -5,7 +5,7 @@ import { useEffect } from "react";
 // Elements that fade and rise into view as they scroll in.
 const PAGE_TARGETS = [
   "h1", "h2", "p", ".section-note", ".ip-kicker", ".button",
-  ".ip-tile", ".approach-group", ".ip-service-description li", ".ip-journey li",
+  ".ip-tile", ".approach-group", ".approach-step", ".ip-service-description li", ".ip-journey li",
   ".education-band a", ".discipline-controls button", ".ip-form label",
   ".ip-contact aside > *", ".ip-case-cover", ".about-photo", ".ip-filterbar",
 ].join(",");
