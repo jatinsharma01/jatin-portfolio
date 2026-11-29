@@ -287,8 +287,8 @@ export const experience = [
   },
   {
     role: "Full Stack Developer",
-    company: "Swiss DigiTech Solutions",
-    period: "July 2025 – Feb 2026",
+    company: "Euclidee Software Solutions",
+    period: "July 2025 – October 2026",
     description:
       "Developed scalable, SEO-optimized applications using Next.js and React.js, including complex admin dashboards and dynamic CMS modules.",
     location: "Mohali, Punjab",
@@ -339,7 +339,7 @@ export const education = [
   {
     degree: "MBA – Business Analytics & IT",
     school: "Lovely Professional University (LPU), Jalandhar",
-    period: "August 2024 – Present",
+    period: "August 2024 – August 2026",
     detail: "Online",
   },
   {
