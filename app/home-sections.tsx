@@ -27,7 +27,7 @@ const disciplines = [
   },
 ];
 
-function ProjectCard({ project }: { project: (typeof projects)[number] }) {
+function ProjectCard({ project, index }: { project: (typeof projects)[number]; index: number }) {
   return (
     <Link href={"/work/" + project.slug} className="work-tile">
       <div className="work-art">
@@ -45,6 +45,21 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
         </span>
         <span className="work-view" aria-hidden="true">
           View ↗
+        </span>
+        <span className="work-cover" aria-hidden="true">
+          <span className="work-cover-top">
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            <span>{project.category}</span>
+          </span>
+          <span className="work-cover-body">
+            <span className="work-cover-text">{project.description}</span>
+            <span className="work-cover-tags">
+              {project.tags.map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
+            </span>
+            <span className="work-cover-hint">Hover to preview ↗</span>
+          </span>
         </span>
       </div>
       <div className="work-caption">
@@ -136,8 +151,8 @@ export default function HomeSections() {
         <div className="work-grid">
           {["truthly", "motorbike-expeditions", "astrology", "prodexo"]
             .map((slug) => projects.find((p) => p.slug === slug)!)
-            .map((p) => (
-              <ProjectCard key={p.slug} project={p} />
+            .map((p, i) => (
+              <ProjectCard key={p.slug} project={p} index={i} />
             ))}
         </div>
       </section>
@@ -170,7 +185,7 @@ export default function HomeSections() {
             I build web and mobile products for startups and businesses, from
             the first wireframe through deployment and support.
           </p>
-          <ProjectCard key={active.project} project={project} />
+          <ProjectCard key={active.project} project={project} index={discipline} />
           <div className="discipline-controls">
             <div role="group" aria-label="Engineering disciplines">
               {disciplines.map((d, i) => (

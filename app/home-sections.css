@@ -37,6 +37,20 @@
 .job-slide h3{font-size:clamp(28px,2.5vw,54px);line-height:1.15;letter-spacing:-.05em}.job-slide p{font-size:clamp(18px,1.6vw,28px);line-height:1.45;margin:24px 0 36px}.job-slide small,.job-slide strong{display:block}.job-slide small,.job-controls small{color:var(--muted)}
 .job-controls{border-top:1px solid var(--fine-line);padding-top:20px}.job-controls button{width:44px;height:40px;background:#ffffff0a;border:1px solid #fff4;margin-left:8px}.job-controls button:disabled{opacity:.35}
 .education-band a{display:flex;flex-direction:column;margin-bottom:16px;gap:5px}.education-band em{font-size:clamp(22px,2vw,32px)}.education-band a span{font-size:14px;color:var(--muted)}
+.work-cover{display:none}
+@media(hover:hover) and (pointer:fine){
+ .work-cover{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:clamp(18px,2vw,36px);background:radial-gradient(ellipse at 0% 120%,#0c477f8c,transparent 62%),radial-gradient(ellipse at 100% -20%,#17c1fe1f,transparent 50%),#070b10;border:1px solid var(--fine-line);clip-path:inset(0 0 0 0);transition:clip-path .75s cubic-bezier(.7,0,.2,1)}
+ .work-tile:is(:hover,:focus-visible) .work-cover{clip-path:inset(0 0 100% 0)}
+ .work-cover-top{display:flex;justify-content:space-between;gap:16px;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+ .work-cover-top span:first-child{color:var(--cyan)}
+ .work-cover-body{display:flex;flex-direction:column;gap:clamp(12px,1.2vw,20px)}
+ .work-cover-text{font-size:clamp(15px,1.15vw,21px);line-height:1.45;color:#d6dbe0;max-width:46ch;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+ .work-cover-tags{display:flex;flex-wrap:wrap;gap:6px}
+ .work-cover-tags span{font-size:12px;padding:4px 9px;border:1px solid #ffffff2b;color:var(--muted)}
+ .work-cover-hint{font-size:13px;color:var(--white);opacity:.7}
+ .work-art img{transform:scale(1.06)}
+ .work-tile:is(:hover,:focus-visible) img{transform:scale(1);filter:none}
+}
 @keyframes job-appear{from{opacity:0;transform:translateX(12px)}}
 @supports(animation-timeline:view()){.work-grid>.work-tile{animation:card-appear linear both;animation-timeline:view();animation-range:entry 0% entry 70%}@keyframes card-appear{from{opacity:.25;translate:0 30px}to{opacity:1;translate:0 0}}}
 .home-sections .tech-slider{padding:clamp(36px,3.5vw,60px) 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
